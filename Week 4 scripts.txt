@@ -1,0 +1,152 @@
+--Create Object type
+
+CREATE OR REPLACE TYPE address_type AS OBJECT (
+	street VARCHAR2(25),
+	city VARCHAR2(25),
+	country VARCHAR2(20)
+);							
+/ 
+SHOW ERRORS
+
+CREATE OR REPLACE TYPE company_type AS OBJECT (
+	company_name VARCHAR2(25),
+	training_budget NUMBER(10,2),
+	address address_type
+);
+/
+SHOW ERRORS
+
+CREATE OR PREPLACE TYPE document_type AS OBJECT (
+	type VARCHAR2(20),
+	document_id VARCHAR2(20),
+	issue_date DATE(),
+	expiry_date DATE()
+);
+/ 
+SHOW ERRORS
+
+--Object Column in realtional table
+
+CREATE TABLE sites (
+	site_id NUMBER(6),
+	address address_type
+);
+
+CREATE TABLE persons(
+	individual_id NUMBER(9),
+	first_name VARCHAR2(20),
+	middle_name VARCHAR2(20),
+	last_name VARCHAR2(20),
+	document document_type
+);
+
+--CREATING object Columns and object Tables
+--Object table
+
+CREATE TABLE addresses OF address_type; 
+
+CREATE TABLE documents OF document_type;
+
+CREATE TABLE companies OF company_type;
+
+
+--Object table
+CREATE TABLE instructors(
+	instructor_id NUMBER(6),
+	address REF address_type SCOPE IS addresses
+);
+
+CREATE TABLE persons(
+	individual_id NUMBER(9),
+	document document_type,
+	document REF document_type SCOPE IS documents
+);
+
+--Creating Varray
+
+CREATE TYPE name_varray_type AS 
+VARRAY(10) of VARCHAR2(20);
+
+
+--Multi-dimensional Varray
+
+CREATE OR PREPLACE TYPE document_type AS OBJECT (
+	type VARCHAR2(20),
+	document_id VARCHAR2(20),
+	issue_date DATE(),
+	expiry_date DATE()
+);
+/ 
+SHOW ERRORS 
+
+--VARRAY of docment_type
+
+CREATE TYPE document_varray_type AS 
+VARRAY(4) OF document_type;
+
+--VARRAY of address_type
+
+CREATE TYPE address_varray_type AS
+VARRAY(3) OF address_type;
+
+--VARRAY of company_type 
+
+CREATE TYPE company_varray_type AS 
+VARRAY(3) OF company_type;
+
+
+--Creating nested tables
+
+--Activity 1
+
+--First object type
+
+CREATE OR REPLACE TYPE contact_type AS OBJECT(
+	contact_no NUMBERS(10),
+	street VARCHAR2(10),
+	town VARCHAR2(10),
+	postcode NUMBERS(8));
+/
+SHOW ERRORS
+
+--Second nested table of object type
+
+CREATE TYPE contact_varray_type AS
+VARRAY(3) OF contact_type;
+/
+SHOW ERRORS 
+
+
+--Third use the nested table in relational table
+
+CREATE TABLE students(
+	Student_id NUMBERS(10),
+	Surname VARCHAR2(),
+	contact contact_varray_type
+);
+
+--Droping Object TABLES
+
+--DROP TABLE addresses OF address_type;
+
+--DROP TABLE documents OF document_type;
+
+--DROP TABLE companies OF company_type;
+
+--Droping object types
+
+--DROP TYPE address_type; 
+
+--DROP TYPE document_type;
+
+--DROP TYPE company_type;
+
+--DROP TYPE contact_type;
+
+
+
+
+
+
+
+
